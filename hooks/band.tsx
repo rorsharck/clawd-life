@@ -1295,12 +1295,17 @@ function drawBedFront(cv: Canvas, left: number, top: number): void {
   for (let x = left - 3; x <= left + 14; x++) { cv.dot(x, top + 2, WHITE); cv.dot(x, top + 3, BLANKET); cv.dot(x, top + 4, BROWN) }
   cv.dot(left - 3, top + 5, BROWN); cv.dot(left + 14, top + 5, BROWN)
 }
-/** The mundu (2026-12-11): Kerala's white cloth with its gold kasavu border, waist to feet. */
-function drawMundu(cv: Canvas, out: BodyOut, facing: number, look: Look, walked: number): void {
+/** The mundu (user 2026-12-11): cream cloth from the waist to the feet, the gold kasavu running down the front
+ *  fold. One piece fixed to the body (no stripe of its own that shifts while walking). The kasavu is two px on one
+ *  cell column, so no cell has to hold three colours. */
+const CREAM = '#F1E4BE'
+function drawMundu(cv: Canvas, out: BodyOut, facing: number, look: Look): void {
   if (look.shape !== 'normal' || look.upside) return
-  const at = (x: number, y: number, c: string) => cv.dot(facing >= 0 ? out.left + x : out.left + out.w - 1 - x, y, c)
-  for (let x = 0; x < out.w; x++) at(x, out.top + 3, WHITE)
-  if (!look.sit) { const sw = Math.floor(walked) % 2; for (let x = -sw; x < out.w - sw; x++) at(x, out.top + 4, GOLD) }
+  const y0 = out.top + 3, y1 = look.sit ? y0 : out.top + 4
+  for (let y = y0; y <= y1; y++) for (let x = out.left; x < out.left + out.w; x++) cv.dot(x, y, CREAM)
+  const fold = facing >= 0 ? out.left + out.w - 4 : out.left + 2
+  const X = fold - (((fold % 2) + 2) % 2)
+  for (let y = y0; y <= y1; y++) { cv.dot(X, y, GOLD); cv.dot(X + 1, y, GOLD) }
 }
 /** Sky by the hour when nothing else is on: a rising sun, a setting one, or stars. */
 function drawDaypart(cv: Canvas, g: Geo, now: number, t: number): void {
@@ -1761,7 +1766,7 @@ function draw(w: World, g: Geo, s: Season | undefined, still: boolean, now: numb
   if (isBed) drawBedBack(cv, Math.round(body.cx - 6), GROUND - 4)
   const out: BodyOut = isLounge ? { top: 6, left: drawLounge(cv, box, color), w: 14 } : skin ? drawSkin(cv, skin, body) : drawBody(cv, body)
   if (isBed) drawBedFront(cv, out.left, out.top)
-  if (fest?.outfit === 'mundu' && !isLounge && !isBed && !skin) drawMundu(cv, out, w.dir, look, w.walked)
+  if (fest?.outfit === 'mundu' && !isLounge && !isBed && !skin) drawMundu(cv, out, w.dir, look)
   const c1 = ctx(out)
   if (c1) fa?.front?.(c1)
   // hats: the nightcap in bed; crab-buddy's Christmas and New Year costume; a festival's; the moonwalker's fedora
