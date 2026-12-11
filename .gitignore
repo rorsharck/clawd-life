@@ -1,0 +1,6 @@
+.DS_Store
+*~
+*.swp
+*.log
+.claude-plugin/types/
+.mcpb-cache/

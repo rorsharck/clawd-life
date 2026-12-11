@@ -1,0 +1,5 @@
+{
+  "name": "clawd-life",
+  "owner": { "name": "rorsharck" },
+  "plugins": [{ "name": "clawd-life", "source": "./", "description": "Clawd lives above your prompt: work scenes, idle games, festivals, a bed." }]
+}

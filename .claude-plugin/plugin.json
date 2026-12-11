@@ -1,0 +1,11 @@
+{
+  "name": "clawd-life",
+  "version": "1.0.0",
+  "description": "Clawd, the Claude creature, lives above your prompt: acts out what Claude is doing, plays sports and games while you read, celebrates Indian and world festivals, and sleeps in bed when you are away.",
+  "author": { "name": "rorsharck" },
+  "repository": "https://github.com/rorsharck/clawd-life",
+  "homepage": "https://github.com/rorsharck/clawd-life",
+  "license": "MIT",
+  "keywords": ["clawd", "mascot", "companion", "animation", "festivals", "fun"],
+  "types": "./types/index.d.ts"
+}
