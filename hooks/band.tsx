@@ -1042,7 +1042,7 @@ export const FEST_ACTS: Record<string, FestAct> = {
       const nights = clamp(dayOf(now, 'hanukkah') + (new Date(now).getHours() >= 18 ? 1 : 0), 1, 8)
       for (let k = 0; k < 9; k++) {
         const X = Z + k * 2, sham = k === 4
-        cv.dot(X, sham ? 1 : 2, WHITE); cv.dot(X, 3, WHITE)
+        for (let y = sham ? 1 : 2; y <= 3; y++) cv.dot(X, y, WHITE) // the shamash stands a pixel taller
         cv.dot(X, 4, GOLD)
         const lit = sham || (k > 4 ? 8 - (k - 1) : 8 - k) <= nights // the newest candle is the leftmost
         if (lit) cv.dot(X, sham ? 0 : 1, (t + k) % 6 < 3 ? GOLD : FLAME)

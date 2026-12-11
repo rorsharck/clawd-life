@@ -264,6 +264,7 @@ async function clawd($: $T, args: string): Promise<string> {
     const made = await loadAll<Routine>($, 'act'), emotes = await loadAll<EmoteArt>($, 'emote'), skins = await loadAll<SkinArt>($, 'skin')
     const parts: string[] = []
     if (!w1 || w1 === 'acts') parts.push(`Acts: ${Object.keys(BUILTIN).join(', ')}`)
+    if (!w1) parts.push(`Scenes (/clawd <scene>): ${SHOWS.join(', ')}`, `Festivals (/clawd <festival>; today: ${festsOn(Date.now()).map(f => f.id).join(', ') || 'none'}): ${FEST_IDS.join(', ')}`)
     if (!w1 || w1 === 'acts' || w1 === 'made') parts.push(`Made acts: ${made.map(r => `${r.name} (${r.title})`).join(', ') || 'none'}`)
     if (!w1 || w1 === 'emotes') parts.push(`Emotes: ${emotes.map(e => `${e.name} (${e.title})`).join(', ') || 'none'}`)
     if (!w1 || w1 === 'skins') parts.push(`Skins: ${skins.map(s => `${s.name} (${s.title})`).join(', ') || 'none'}`)
@@ -282,6 +283,8 @@ async function clawd($: $T, args: string): Promise<string> {
       ? `Autopick on: ${PICK_MODEL} picks acts after prompts and turns and every 10-60 s while the session is active (it stops 5 min after the last event). It never makes new acts. Each pick is one small model call on your usage. /clawd autopick turns it off.`
       : 'Autopick off: the creature picks its own acts at random, with no model calls.'
   }
+  if (FESTS[w0] && !w1) return clawd($, `season ${w0}`) // /clawd onam = /clawd season onam
+  if (SHOWS.includes(w0) && !w1) return clawd($, `show ${w0}`) // /clawd beach = /clawd show beach
   if (w0 === 'show') {
     if (!SHOWS.includes(w1)) return `Scenes: ${SHOWS.join(', ')}.`
     await cue($, { kind: 'show', name: w1 })
