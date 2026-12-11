@@ -767,23 +767,26 @@ export const FEST_ACTS: Record<string, FestAct> = {
     glyphs: ({ cv, g, f, t }) => { if (f.v === 'night') for (const x of [3, 5, 8]) cv.glyph(g.lo + x, x % 2, t % 10 < 5 ? '·' : '✦', WHITE) },
   },
   pookalam: {
-    w: 10,
-    tick: (w, _g, el) => { w.pose = el % 12 < 4 ? 'tuck' : 'stand' },
-    every: (w, _g, el) => { if (el % 12 === 2) emit(w, { x: w.x - 1, y: 2, vx: -0.15, vy: 0.1, g: 0.03, life: 6, ch: '•', c: pick([RED, GOLD, MARIGOLD, PURPLE]) }) },
-    back: ({ cv, Z, el, live }) => {
-      const RINGS = [RED, GOLD, MARIGOLD, WHITE, PURPLE, GOLD]
-      const n = live ? Math.min(4, Math.floor(el / 12) + 1) : 4
-      const c = Z / 2 + 4 // centre between cells c-1 and c
-      for (let cx = c - 4; cx < c + 4; cx++) {
-        const d = Math.floor(Math.abs(cx - c + 0.5))
-        if (d >= n) continue
-        if (d < 3) { cv.dot(cx * 2, 6, RINGS[d] ?? RED); cv.dot(cx * 2 + 1, 6, RINGS[d] ?? RED) }
-        cv.dot(cx * 2, 7, RINGS[d + 1] ?? GOLD); cv.dot(cx * 2 + 1, 7, RINGS[d + 1] ?? GOLD)
+    w: 12,
+    // upright in its mundu, reaching down to drop petals (the bow squashed it flat and hid the mundu)
+    tick: (w, _g, el) => { w.pose = 'stand'; if (el % 12 < 4) w.over = { arms: 'down', eyes: 'down' } },
+    every: (w, _g, el) => { if (el % 12 === 2) emit(w, { x: w.x - 1, y: 2.5, vx: -0.2, vy: 0.05, g: 0.02, life: 7, ch: '•', c: pick([RED, GOLD, MARIGOLD, PURPLE]) }) },
+    back: ({ cv, Z, el, t, live }) => {
+      // the pookalam seen at a slant: rings of flowers on the ground, wider toward you, laid from the centre out
+      const RINGS = [RED, GOLD, MARIGOLD, WHITE, PURPLE, GREEN]
+      const n = live ? Math.min(6, Math.floor(el / 8) + 2) : 6
+      const c = Z + 13 // centre px; an ellipse lying on the ground, its widest row in the middle
+      for (const [y, hw] of [[5, 6], [6, 9], [7, 7]] as const) for (let dx = -hw; dx < hw; dx++) {
+        const d = Math.hypot((dx + 0.5) / 9, (y - 6) / 1.6)
+        const ring = Math.min(5, Math.floor(d * 6))
+        if (ring < n) cv.dot(c + dx, y, RINGS[ring] ?? RED)
       }
-      // a nilavilakku (brass lamp) beside it
-      const L = Z + 17
-      for (let y = 2; y <= 6; y++) cv.dot(L, y, BRASS)
-      cv.dot(L - 1, 6, BRASS); cv.dot(L + 1, 6, BRASS); cv.dot(L, 1, el % 6 < 3 ? GOLD : FLAME)
+      // a nilavilakku at the far left: wide foot, stem, a dish on top with three wicks burning
+      const L = Z + 1
+      for (let x = L - 1; x <= L + 3; x++) cv.dot(x, 6, BRASS)
+      for (let y = 2; y <= 5; y++) cv.dot(L + 1, y, BRASS)
+      for (let x = L - 1; x <= L + 3; x++) cv.dot(x, 1, BRASS)
+      for (const k of [-1, 1, 3]) cv.dot(L + k, 0, (t + k) % 6 < 3 ? GOLD : FLAME)
     },
   },
   konna: {
