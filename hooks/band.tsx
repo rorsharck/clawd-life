@@ -1368,8 +1368,7 @@ function step(w: World, g: Geo, now: number): void {
   if (w.x > g.hi && !w.ops.some(o => o.k === 'off')) w.x = g.hi
   if (w.x < g.lo && !w.ops.some(o => o.k === 'off')) w.x = g.lo
   // the scene's moving bits
-  const sweat = w.busy && now - w.turnAt > LONG
-  if (sweat && w.t % 7 === 0) emit(w, { x: w.x + pick([1, CW - 2]), y: 1, vx: 0, vy: 0.25, g: 0.05, life: 8, ch: '·', c: SWEAT })
+  // no sweat drops on long turns (user 2026-12-11: removed, it read as a stray dot)
   if (w.shown === 'doze' && w.t % 12 === 0) emit(w, { x: w.x + CW - 1, y: 0.6, vx: 0.12, vy: -0.08, g: 0, life: 14, ch: w.t % 24 ? 'z' : 'Z', c: SNOOZE })
   if (w.shown === 'fixed' && w.t % 3 === 0) runFx(w, g, fx('confetti', '', WHITE, 2) as Extract<Op, { k: 'fx' }>)
   // calendar particles (crab-buddy: disco ball, snow, sparkler)

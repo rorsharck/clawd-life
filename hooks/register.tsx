@@ -233,7 +233,8 @@ const HELP = [
 
 async function clawd($: $T, args: string): Promise<string> {
   const words = args.trim().split(/\s+/).filter(Boolean)
-  const [w0 = '', w1 = '', w2 = '', ...rest] = words
+  const [w0raw = '', w1 = '', w2 = '', ...rest] = words
+  const w0 = w0raw === 'seasons' ? 'season' : w0raw === 'shows' ? 'show' : w0raw
   const b = await read($, band)
   if (!w0) {
     const skin = parse<SkinArt | null>(b.skin, null)
